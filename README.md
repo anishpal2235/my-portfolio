@@ -26,6 +26,12 @@ Open [Terminal](https://anishresearch.tech/terminal.html) or press the backtick 
 
 The terminal is a browser simulation. Commands read the public records in `chat/records.js`. Only explicit `ask` questions use the same Gemini service as the chat panel. Command history lives in the current page, and only the theme is stored locally. JetBrains Mono is self-hosted under the [SIL Open Font License](fonts/JetBrains-OFL.txt).
 
+## IIT Bombay mirror
+
+Run `node backend/export-iitb.mjs <new-output-directory>` to create a clean `public_html` folder. Upload that folder to BigHome at the top level, keeping `index.html` directly inside it. The export includes public assets only, fixes résumé links for the subdirectory, and keeps the main domain as the canonical site. Repeat the export and sync after site updates.
+
+The Worker accepts browser requests from the shared IITB host for the public paths under `/~25m1087/` listed in `backend/worker.mjs`. The page sends only the public path as referrer. This filter is not authentication. The API stays rate limited, and browsers that suppress the referrer use local portfolio search.
+
 ## Updates
 
 - Edit the profile, timeline, links and writing in `index.html`. Replace `Anish-Kumar-Pal-Resume.pdf` to update both résumé links.

@@ -27,6 +27,29 @@ test("offline answers use corrected dates and public sources", () => {
   assert.match(fallback(records, "What is his salary?").answer, /couldn’t find/);
 });
 const allowed = "https://anishresearch.tech";
+test("IITB chat accepts the portfolio pages and rejects unrelated referrals", async () => {
+  const origin = "https://homepages.iitb.ac.in";
+  const options = await worker.fetch(
+    new Request("https://example.test/chat", {
+      method: "OPTIONS",
+      headers: { origin },
+    }),
+    {},
+  );
+  assert.equal(options.status, 204);
+  assert.equal(options.headers.get("Access-Control-Allow-Origin"), origin);
+  for (const path of ["", "/~other/", "/~25m1087/other.html", "/~25m10870/"]) {
+    const request = ask("hi", origin);
+    if (path) request.headers.set("Referer", origin + path);
+    assert.equal((await worker.fetch(request, {})).status, 403);
+  }
+  for (const page of ["", "index.html", "terminal.html"]) {
+    const request = ask("hi", origin);
+    request.headers.set("Referer", origin + "/~25m1087/" + page);
+    // No configured key in this test. A permitted request reaches the key check.
+    assert.equal((await worker.fetch(request, {})).status, 503);
+  }
+});
 function ask(question, origin = allowed) {
   const body = JSON.stringify({ question });
   return new Request("https://example.test/chat", {
