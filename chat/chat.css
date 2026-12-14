@@ -208,18 +208,40 @@
 footer.wrap {
   padding-bottom: 90px;
 }
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   #ask {
-    right: 15px;
-    bottom: max(15px, env(safe-area-inset-bottom));
-    width: 48px;
-    height: 48px;
+    position: static;
+    width: 36px;
+    height: 36px;
+    margin-right: 4px;
+    box-shadow: none;
     padding: 0;
     justify-content: center;
   }
   #ask span {
     display: none;
   }
+  footer.wrap {
+    padding-bottom: 24px;
+  }
+}
+@media (max-width: 390px) {
+  .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 28px;
+  }
+  .actions {
+    gap: 0;
+  }
+  .actions .black {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
   #assistant {
     inset: auto 8px max(8px, env(safe-area-inset-bottom)) 8px;
     width: auto;

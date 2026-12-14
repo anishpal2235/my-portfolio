@@ -13,6 +13,14 @@ const send = form.querySelector("button");
 let previous = "";
 let request;
 
+// Keep the launcher clear of project and globe controls on small screens.
+const compact = matchMedia("(max-width: 900px)");
+function placeLauncher() {
+  if (compact.matches) document.querySelector("#theme").after(launcher);
+  else panel.before(launcher);
+}
+compact.addEventListener("change", placeLauncher);
+placeLauncher();
 launcher.hidden = false;
 launcher.onclick = () => {
   panel.showModal();
@@ -64,7 +72,11 @@ function showAnswer(container, result, local) {
     // Only link to curated database destinations, never model-provided URLs.
     const record = records.find((r) => r.id === id);
     if (!record) continue;
-    const anchor = element("a", "", record.title);
+    const label =
+      record.category === "paper" ? record.title.split(" ").slice(0, 5).join(" ") + "…" : record.title;
+    const anchor = element("a", "", label);
+    anchor.title = record.title;
+    anchor.setAttribute("aria-label", record.title);
     anchor.href = record.url;
     if (record.url.startsWith("#")) anchor.onclick = () => panel.close();
     else {
