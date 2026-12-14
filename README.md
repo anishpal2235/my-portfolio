@@ -20,6 +20,12 @@ The browser uses local search on preview hosts or if the service is unavailable.
 
 Run `python -m http.server 8000 --bind 127.0.0.1` here and visit [localhost:8000](http://localhost:8000). Test downloads over HTTP since browsers can restrict them on file URLs.
 
+## Terminal mode
+
+Open [Terminal](https://anishresearch.tech/terminal.html) or press the backtick key on the portfolio. Run `help` for the command list. Try `projects satellite`, `man astrogrid`, `theme nord`, `ask What does Anish research?` or `snake`. Press Escape with an empty prompt or run `exit` to return.
+
+The terminal is a browser simulation. Commands read the public records in `chat/records.js`. Only explicit `ask` questions use the same Gemini service as the chat panel. Command history lives in the current page, and only the theme is stored locally. JetBrains Mono is self-hosted under the [SIL Open Font License](fonts/JetBrains-OFL.txt).
+
 ## Updates
 
 - Edit the profile, timeline, links and writing in `index.html`. Replace `Anish-Kumar-Pal-Resume.pdf` to update both résumé links.

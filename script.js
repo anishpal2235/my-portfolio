@@ -31,7 +31,22 @@ document.addEventListener("keydown", (e) => {
     $("#toggle").focus();
   }
 });
-const navigation = [...document.querySelectorAll("nav a, .actions a")];
+const navigation = [...document.querySelectorAll('nav a, .actions a[href="#contact"]')];
+document.addEventListener("keydown", (event) => {
+  if (
+    event.defaultPrevented ||
+    event.repeat ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.metaKey ||
+    event.target.closest("input,textarea,select,[contenteditable]") ||
+    $("dialog[open]")
+  )
+    return;
+  if (event.key === "`" || (event.key === "Escape" && event.target === document.body)) {
+    location.assign("terminal.html");
+  }
+});
 function activeSection() {
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const current = atEnd

@@ -24,9 +24,9 @@
         if (localStorage.theme === "dark") document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=research" />
+    <link rel="stylesheet" href="styles.css?v=terminal" />
     <link rel="stylesheet" href="chat/chat.css?v=2" />
-    <script type="module" src="chat/chat.js?v=2"></script>
+    <script type="module" src="chat/chat.js?v=3"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +43,7 @@
     </script>
     <script defer src="portrait.js?v=2"></script>
     <script defer src="projects.js?v=research"></script>
-    <script defer src="script.js?v=research"></script>
+    <script defer src="script.js?v=terminal"></script>
     <script defer src="land.js"></script>
     <script defer src="globe.js"></script>
   </head>
@@ -120,11 +120,20 @@
           <a href="#writing">Writing</a>
         </nav>
         <div class="actions">
+          <a
+            class="terminal-link"
+            href="terminal.html"
+            title="Terminal mode (backtick)"
+            aria-label="Terminal mode"
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7" /></svg
+            ><span>Terminal</span></a
+          >
           <button class="icon" id="theme" aria-label="Toggle dark mode">
             <svg><use href="#moon" /></svg>
           </button>
-          <a class="btn black" href="#contact"
-            >Get in touch <svg><use href="#up-right" /></svg
+          <a class="btn black" href="#contact" title="Get in touch"
+            >Get in touch <svg class="wide-contact"><use href="#up-right" /></svg
+            ><svg class="compact-contact"><use href="#mail" /></svg
           ></a>
           <button
             class="icon"
@@ -552,7 +561,7 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>© 2026 Anish Kumar Pal</span
+      <span>© 2026 Anish Kumar Pal</span><a href="terminal.html">Terminal</a
       ><a href="#home"
         >Back to top <svg><use href="#down" /></svg
       ></a>

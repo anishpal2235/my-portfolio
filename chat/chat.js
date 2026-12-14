@@ -1,7 +1,6 @@
 import records from "./records.js";
-import { fallback } from "./search.js";
+import { portfolioAnswer } from "./answer.js";
 
-const endpoint = "https://anish-portfolio-chat.anishresearch-tech.workers.dev/chat";
 const launcher = document.querySelector("#ask");
 const panel = document.querySelector("#assistant");
 const intro = panel.querySelector("#chat-intro");
@@ -98,27 +97,10 @@ async function ask(question) {
   log.append(element("p", "visitor", question), answer);
   while (log.childElementCount > 40) log.firstElementChild.remove();
   scroll.scrollTop = scroll.scrollHeight;
-  const timer = setTimeout(() => controller.abort(), 15500);
   try {
-    if (!["anishresearch.tech", "www.anishresearch.tech"].includes(location.hostname)) {
-      throw new Error("Local preview");
-    }
-    const response = await fetch(endpoint, {
-      method: "POST",
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, previous }),
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error("Unavailable");
-    const result = await response.json();
-    if (!result.answer || !Array.isArray(result.sources)) throw new Error("Invalid reply");
-    if (request === controller) showAnswer(answer, result, false);
-  } catch {
-    if (request === controller) showAnswer(answer, fallback(records, question, previous), true);
+    const result = await portfolioAnswer(question, previous, controller);
+    if (request === controller) showAnswer(answer, result, result.local);
   } finally {
-    clearTimeout(timer);
     if (request === controller) {
       previous = question;
       request = undefined;

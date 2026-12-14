@@ -211,6 +211,75 @@ nav [aria-current]:after {
 .actions {
   gap: 18px;
 }
+.terminal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  font-size: 14px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: var(--blue);
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+.terminal-link:hover {
+  border-color: var(--blue);
+}
+.terminal-link svg {
+  stroke-width: 2.25;
+}
+.compact-contact {
+  display: none;
+}
+@media (max-width: 1250px) {
+  .terminal-link span {
+    display: none;
+  }
+  .terminal-link {
+    padding: 7px;
+  }
+  .bar .actions {
+    gap: 6px;
+  }
+  .bar nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 590px) {
+  .bar .actions {
+    gap: 3px;
+  }
+  .bar .actions .black {
+    font-size: 0;
+    gap: 0;
+    width: 34px;
+    height: 36px;
+    padding: 0;
+  }
+  .bar .actions .black svg {
+    font-size: 14px;
+  }
+  .wide-contact {
+    display: none;
+  }
+  .compact-contact {
+    display: block;
+  }
+}
+@media (max-width: 355px) {
+  .bar .actions {
+    gap: 0;
+  }
+  .bar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  footer.wrap {
+    gap: 6px;
+    font-size: 11px;
+  }
+}
 .icon,
 .motion {
   justify-content: center;

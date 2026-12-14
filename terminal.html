@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="matrix">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,interactive-widget=resizes-content"
+    />
+    <title>Anish Kumar Pal · Interactive terminal | IIT Bombay</title>
+    <meta
+      name="description"
+      content="Explore Anish Kumar Pal’s work at IIT Bombay through an interactive terminal. Browse projects, read preprints and ask about Anish."
+    />
+    <link rel="canonical" href="https://anishresearch.tech/terminal.html" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="terminal.css" />
+    <script defer src="portrait.js?v=2"></script>
+    <script type="module" src="terminal.js"></script>
+  </head>
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14" />
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6" /></symbol>
+    </svg>
+    <header>
+      <div class="lights">
+        <a href="./" title="Return to portfolio" aria-label="Return to portfolio"></a>
+        <button data-cmd="clear" title="Clear screen" aria-label="Clear screen"></button>
+        <button id="fullscreen" title="Toggle full screen" aria-label="Toggle full screen"></button>
+      </div>
+      <div class="host"><b>&gt;_</b> anish@iitb<span> : ~ / portfolio</span></div>
+      <div class="tools">
+        <button id="sound" aria-label="Enable sound" aria-pressed="false" title="Enable sound">
+          <svg><use href="#muted" /></svg>
+        </button>
+        <label class="picker"
+          ><span>theme</span
+          ><select id="palette" aria-label="Terminal theme">
+            <option>matrix</option>
+            <option>midnight</option>
+            <option>dracula</option>
+            <option>amber</option>
+            <option>nord</option>
+            <option>gruvbox</option>
+            <option>blue</option>
+            <option>paper</option>
+          </select></label
+        >
+        <a href="./" class="classic"
+          ><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6" /></svg>Portfolio</a
+        >
+      </div>
+    </header>
+    <main id="screen">
+      <section id="banner">
+        <div id="portrait-slot">
+          <figure id="portrait">
+            <img src="images/anish.webp" alt="Anish Kumar Pal" />
+            <canvas
+              hidden
+              role="img"
+              aria-label="Interactive ASCII portrait of Anish Kumar Pal"
+            ></canvas>
+            <figcaption hidden>
+              <button aria-pressed="true">ASCII</button>
+              <button aria-pressed="false">Photo</button>
+              <button aria-label="Ripple portrait" title="Ripple portrait">◎</button>
+              <button aria-label="Expand portrait" title="Expand portrait">
+                <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="identity">
+          <div class="intro">
+            <span class="signal" aria-hidden="true">▂▄▆█</span> Infonet Lab / IIT Bombay
+          </div>
+          <h1>Anish Kumar Pal<span>_</span></h1>
+          <p>
+            Research Assistant &amp; M.Tech student in Communication Engineering. I study how machine
+            learning can make wireless and satellite networks more energy efficient.
+          </p>
+          <dl>
+            <div>
+              <dt>focus</dt>
+              <dd>6G · reinforcement learning · signal processing</dd>
+            </div>
+            <div>
+              <dt>location</dt>
+              <dd>Mumbai, India <span>/ UTC+05:30</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section id="quick" aria-label="Quick commands">
+        <div class="guide">Type <button data-cmd="help">help</button> or choose a command</div>
+        <div class="chips">
+          <button data-cmd="about">about</button><button data-cmd="projects">projects</button>
+          <button data-cmd="research">research</button><button data-cmd="papers">papers</button>
+          <button data-cmd="skills">skills</button><button data-cmd="education">education</button>
+          <button data-cmd="experience">experience</button><button data-cmd="contact">contact</button>
+          <button data-cmd="resume">resume</button><button data-cmd="neofetch">neofetch</button>
+          <button data-cmd="snake">snake</button><button data-cmd="ask">ask</button>
+        </div>
+        <p class="privacy">
+          <b>ask</b> sends your question and the previous one to Gemini. Keep private details out.
+        </p>
+      </section>
+      <div id="output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+      <form id="prompt">
+        <label for="command">anish@iitb<span>:</span><em>~</em><span>$</span></label>
+        <input
+          id="command"
+          aria-label="Terminal command"
+          autocomplete="off"
+          spellcheck="false"
+          autocorrect="off"
+          autocapitalize="none"
+          maxlength="504"
+          enterkeyhint="send"
+          placeholder="Type a command…"
+        />
+        <button type="submit" aria-label="Run command" title="Run command">↵</button>
+      </form>
+      <div id="completions" class="chips"></div>
+      <noscript
+        >Enable JavaScript for the interactive terminal or
+        <a href="./">visit the portfolio</a>.</noscript
+      >
+    </main>
+    <footer>
+      <span class="status">● <span id="network">online</span></span>
+      <span class="keys">Tab complete &nbsp; ↑↓ history &nbsp; Ctrl+L clear</span>
+      <button data-cmd="help">help</button>
+      <span class="elapsed">uptime <b id="uptime">00:00:00</b></span>
+      <time id="clock"></time>
+    </footer>
+    <dialog id="portrait-view" aria-label="Expanded portrait"></dialog>
+    <dialog id="arcade" aria-label="Signal Snake">
+      <div class="game-title">
+        <b>Signal Snake</b> <span id="points"></span
+        ><button id="game-close" aria-label="Close game">×</button>
+      </div>
+      <canvas
+        width="480"
+        height="336"
+        id="board"
+        aria-label="Collect the glowing signals and avoid the walls and your trail."
+      ></canvas>
+      <p id="game-info" role="status"></p>
+      <div class="pad">
+        <button data-dir="left" aria-label="Left">←</button>
+        <button data-dir="up" aria-label="Up">↑</button>
+        <button data-dir="down" aria-label="Down">↓</button>
+        <button data-dir="right" aria-label="Right">→</button>
+        <button id="pause">Start</button>
+      </div>
+    </dialog>
+  </body>
+</html>
