@@ -24,7 +24,8 @@
         if (localStorage.theme === "dark") document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=portrait" />
+    <script defer src="portrait.js"></script>
     <script defer src="projects.js"></script>
     <script defer src="script.js"></script>
     <script defer src="land.js"></script>
@@ -203,13 +204,41 @@
       </section>
       <section class="tint" id="about">
         <div class="wrap block about">
-          <img
-            src="images/prof_photo.jpg"
-            width="522"
-            height="458"
-            alt="Anish Kumar Pal"
-            loading="lazy"
-          />
+          <div id="portrait-slot">
+            <figure id="portrait">
+              <img
+                src="images/prof_photo.jpg"
+                width="522"
+                height="458"
+                alt="Anish Kumar Pal"
+                loading="lazy"
+              />
+              <canvas
+                hidden
+                role="img"
+                aria-label="Anish Kumar Pal in colored ASCII characters"
+              ></canvas>
+              <figcaption hidden>
+                <div class="portrait-modes" role="group" aria-label="Portrait style">
+                  <button aria-pressed="true">ASCII</button>
+                  <button aria-pressed="false">Photo</button>
+                </div>
+                <button class="ripple" aria-label="Ripple the ASCII portrait">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="2" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                  Ripple
+                </button>
+                <button class="enlarge" aria-label="Expand portrait" aria-haspopup="dialog">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                  </svg>
+                </button>
+              </figcaption>
+            </figure>
+          </div>
           <div>
             <h2>About me</h2>
             <p>
@@ -389,5 +418,6 @@
       </button>
       <div id="detail"></div>
     </dialog>
+    <dialog id="portrait-view" aria-label="Expanded portrait of Anish Kumar Pal"></dialog>
   </body>
 </html>

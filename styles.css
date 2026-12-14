@@ -618,10 +618,90 @@ html:has(dialog[open]) {
   gap: 8%;
   align-items: center;
 }
-.about img {
+#portrait-slot {
+  min-width: 0;
+}
+#portrait {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #071022;
+  color: #f0f6ff;
+  box-shadow: 0 12px 36px #07102216;
+}
+#portrait img,
+#portrait canvas {
+  display: block;
   width: 100%;
+  aspect-ratio: 522/458;
   height: auto;
-  border-radius: 24px;
+}
+#portrait canvas {
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+#portrait figcaption,
+#portrait button,
+.portrait-modes {
+  display: flex;
+  align-items: center;
+}
+#portrait figcaption {
+  height: 58px;
+  padding: 0 12px;
+  gap: 6px;
+  border-top: 1px solid #fff2;
+}
+.portrait-modes {
+  padding: 3px;
+  background: #19263f;
+  border-radius: 10px;
+  margin-right: auto;
+}
+#portrait button {
+  justify-content: center;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  height: 36px;
+  color: #c4d4ee;
+  padding-inline: 11px;
+}
+#portrait button:hover {
+  color: white;
+  background: #283958;
+}
+#portrait button[aria-pressed="true"] {
+  color: white;
+  background: #285af6;
+}
+#portrait .enlarge {
+  padding: 0;
+  width: 36px;
+  font-size: 16px;
+}
+#portrait-view {
+  width: min(94vw, 930px, calc((94dvh - 58px) * 1.14));
+  max-height: 94dvh;
+  background: #071022;
+}
+@media (max-width: 940px) and (min-width: 721px), (max-width: 355px), (max-height: 375px) {
+  #portrait button {
+    padding-inline: 7px;
+  }
+  #portrait figcaption {
+    padding-inline: 6px;
+    gap: 1px;
+  }
+  #portrait .ripple {
+    font-size: 0;
+    gap: 0;
+  }
+  #portrait .ripple svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 .about p,
 #contact p,
@@ -871,11 +951,6 @@ footer svg {
   .split {
     gap: 5%;
   }
-  .about img {
-    aspect-ratio: 4/5;
-    object-fit: cover;
-    object-position: 25% center;
-  }
   .tags span {
     font-size: 12px;
     padding: 4px 7px;
@@ -1018,9 +1093,7 @@ footer svg {
   .description h2 {
     font-size: 25px;
   }
-  .about img {
-    aspect-ratio: 1.4;
-    object-position: 50% 32%;
+  #portrait-slot {
     max-width: 420px;
   }
   .split {
