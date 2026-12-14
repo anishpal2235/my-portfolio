@@ -1,303 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Advanced Portfolio</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-</head>
-<body>
-  <!-- NAVIGATION -->
-  <nav id="navbar">
-    <div class="logo">
-      <a href="#home">My Portfolio</a>
-    </div>
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#case-studies">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="#blog">Blog</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#cta">CTA</a></li>
-    </ul>
-    <button class="mode-toggle" id="modeToggle">Dark Mode</button>
-  </nav>
-
-  <!-- HERO SECTION -->
-  <section id="home" class="section hero">
-    <div class="hero-content">
-      <h1>Hello, I'm Anish Kumar Pal</h1>
-      <p>Professional Machine Learning Engineer</p>
-      <div class="hero-buttons">
-        <button onclick="scrollToSection('contact')">Contact Me</button>
-        <!-- Link to download resume (ensure resume.pdf is available in your project folder) -->
-        <a href="https://drive.google.com/file/d/1WM-OGKkmjK0vLmYwyLEl87yBBQWm6Fp3/view?usp=drive_link" download class="download-resume">Download Resume</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT SECTION -->
-  <section id="about" class="section">
-    <div class="bio">
-      <h2>About Me</h2>
-      <p>
-        Hi, I'm Anish, a passionate Machine Learning Engineer at Rugged Monitoring. With a robust foundation in AI, deep learning, and predictive analytics, I design intelligent solutions that power real‑time monitoring and predictive maintenance of critical assets.
-      </p>
-      <h3>Resume</h3>
-      <ul>
-        <li>Education: Bachelor of Technology in Electrical Engineering</li>
-        <li>Experience: 3+ years in Machine Learning</li>
-        <li>Skills: Python, C++, C, R, Machine Learning, NLP, CV, CUDA</li>
-      </ul>
-    </div>
-    <div class="photo">
-      <img src="./images/prof_photo.jpg" alt="Anish Kumar Pal" />
-    </div>
-  </section>
-
-  <!-- PORTFOLIO SECTION -->
-  <section id="portfolio" class="section">
-    <h2>Portfolio</h2>
-    <div class="portfolio-grid">
-      <div class="portfolio-item">
-        <img src="images/Veg_Encroachment.png" alt="Project 1" />
-        <div class="portfolio-title">
-          Vegetation Encroachment Detection System
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Anish Kumar Pal — Wireless Networks & Machine Learning | IIT Bombay</title>
+    <meta
+      name="description"
+      content="Research Assistant at IIT Bombay’s Infonet Lab. Explore Anish Kumar Pal’s work on 6G wireless networks, satellite systems, signal processing and machine learning."
+    />
+    <link rel="canonical" href="https://anishresearch.tech/" />
+    <meta property="og:title" content="Anish Kumar Pal | Research Assistant at IIT Bombay" />
+    <meta
+      property="og:description"
+      content="Projects and writing on wireless networks, machine learning and signal processing."
+    />
+    <meta property="og:image" content="https://anishresearch.tech/images/astrogrid.webp" />
+    <meta property="og:url" content="https://anishresearch.tech/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.theme === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="projects.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="land.js"></script>
+    <script defer src="globe.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 14A9.35 9.35 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <circle cx="12" cy="10" r="2.8" />
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.25.8-.56v-2.2c-3.2.69-3.86-1.35-3.86-1.35-.5-1.32-1.26-1.67-1.26-1.67-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.02 1.75 2.67 1.25 3.32.96.1-.74.4-1.25.73-1.54-2.55-.29-5.21-1.27-5.21-5.64 0-1.25.44-2.28 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .97-.31 3.15 1.17a10.9 10.9 0 0 1 5.7 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.57.24 2.73.12 3.02.74.79 1.18 1.82 1.18 3.07 0 4.38-2.68 5.34-5.22 5.63.41.35.77 1.04.77 2.1v3.24c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M3.4 1.5h17.2a1.9 1.9 0 0 1 1.9 1.9v17.2a1.9 1.9 0 0 1-1.9 1.9H3.4a1.9 1.9 0 0 1-1.9-1.9V3.4a1.9 1.9 0 0 1 1.9-1.9Zm1.3 8h3.1v10H4.7Zm1.55-5.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm4 5.1h3v1.37c.43-.84 1.43-1.62 3-1.62 3.2 0 3.8 2.04 3.8 4.74v5.51h-3.13v-4.9c0-1.17-.02-2.68-1.64-2.68-1.64 0-1.9 1.28-1.9 2.6v4.98h-3.13Z"
+        />
+      </symbol>
+      <symbol id="orcid" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none" />
+        <path stroke="var(--paper)" d="M7 10v7m4-10h2a5 5 0 0 1 0 10h-2Z" />
+        <circle cx="7" cy="7" r="1.15" fill="var(--paper)" stroke="none" />
+      </symbol>
+      <symbol id="copy-icon" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M15 5V3H3v12h2" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#home">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><img src="mark.svg" alt="" />Anish Pal</a>
+        <nav aria-label="Main" id="nav">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#writing">Writing</a>
+        </nav>
+        <div class="actions">
+          <button class="icon" id="theme" aria-label="Toggle dark mode">
+            <svg><use href="#moon" /></svg>
+          </button>
+          <a class="btn black" href="#contact"
+            >Get in touch <svg><use href="#up-right" /></svg
+          ></a>
+          <button
+            class="icon"
+            id="toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <svg><use href="#menu" /></svg>
+          </button>
         </div>
       </div>
-      <div class="portfolio-item">
-        <img src="images/Solar.png" alt="Project 2" />
-        <div class="portfolio-title">
-          Solar Panel Area Detection
-        </div>
-      </div>
-      <div class="portfolio-item">
-        <img src="images/unlearning.png" alt="Project 3" />
-        <div class="portfolio-title">
-          Deep Unlearning Framework
-        </div>
-      </div>
-      <div class="portfolio-item">
-        <img src="images/RLA.jpeg" alt="Project 4" />
-        <div class="portfolio-title">
-          Asset Life Assessment System
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CASE STUDIES SECTION -->
-  <section id="case-studies" class="section">
-    <h2>Case Studies</h2>
-    <div class="case-study">
-      <h3>Vegetation Encroachment Detection</h3>
-      <p>
-        This project is designed to detect and monitor vegetation encroachment on power lines and other critical infrastructure. It leverages computer vision and machine learning techniques to analyze satellite imagery and identify areas where vegetation is growing too close to the infrastructure, potentially causing safety hazards and disruptions to power supply.
-      </p>
-      <h3>Solar Panel Detection and Calculation of Area covered by Solar Panels</h3>
-      <p>
-        This project is designed to detect and calculate the area covered by solar panels in a given image. It leverages computer vision and machine learning techniques to analyze satellite imagery and identify areas where solar panels are installed.
-      </p>
-      <h3>Deep Unlearning of a particular class from a multi-class set.</h3>
-      <p>
-        This project is designed to remove a particular class in our case Elephant class from a multi-class set(Animal class). It leverages machine learning techniques to analyze the data and identify the class to be removed.
-      </p>
-      <h3>Remaining Life Assessment of Electrical Assets using Health Index and Machine Learning</h3>
-      <p>
-        This project is designed to assess the remaining life of electrical assets using health index of the asset. It uses regression models to plot the remaining life curve.
-      </p>
-      <h3>AstroGrid</h3>
-      <p>
-        This project is designed to efficiently process and track the positions of up to 30,000 satellites using Two-Line Element (TLE) data. It calculates satellite positions over time, converts these positions from Earth-Centered Earth-Fixed (ECEF) coordinates to latitude, longitude, and altitude (LLA), and filters the data based on user-defined geographical regions. The project is optimized for performance using GPU acceleration (via CuPy) and distributed computing.
-      </p>
-      <h3>Business Data Management - Optimising the Sales of a Medium-Scale Grocery Shop</h3>
-      <p>
-        The primary objective of the capstone project is to augment net profit, optimize inventory, and
-        establish effective control over goods flow. To achieve this, an in-depth analysis of sales data,
-        coupled with fluctuations in purchase prices throughout the month, will be conducted.
-        Identifying gaps and areas for improvement in the existing strategy will be a critical
-        component of the project.
-      </p>
-      <h3>Autonomous Car with Lane Detection</h3>
-      <p>
-        This project leverages OpenCV to implement a real‑time road lane detection system. It processes live video feeds using advanced image processing methods—such as color space conversion, edge detection, and the Hough transform—to accurately identify and highlight lane markings on the road. By dynamically adapting to varying lighting conditions and road geometries, the system not only enhances driving safety but also serves as a foundational step toward developing autonomous driving and advanced driver-assistance systems.
-      </p>
-      <h3>Hand Tracking: Screen Brightness Control System</h3>
-      <p>
-        This project is a real‑time hand gesture-based screen brightness controller that utilizes computer vision and gesture recognition to enhance user interaction. Using OpenCV in combination with MediaPipe, the system detects and tracks hand landmarks from a webcam feed, calculating the distance between key fingertips to determine the desired brightness level. This distance is dynamically interpolated to adjust the screen's brightness via the screen_brightness_control library, resulting in an intuitive, touch-free method to control your display.
-      </p>
-      
-    </div>
-  </section>
-
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="section">
-    <h2>Contact</h2>
-    <div class="contact-info">
-      <p>Email: <a href="mailto:palanish12@gmail.com">palanish12@gmail.com</a></p>
-      <p>Phone: +91-9981513582</p>
-      <p>
-        Social:
-        <a href="https://www.linkedin.com/in/anish-pal-079200229/">LinkedIn</a> |
-        <a href="https://github.com/anishpal2235">GitHub</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- BLOG SECTION (Optional) -->
-<!-- BLOG SECTION -->
-<section id="blog" class="section">
-  <h2>Blog</h2>
-  <div class="blog-container">
-      <article class="blog-post">
-          <span class="blog-number">01</span>
-          <h3>Deep Unlearning: Redefining Forgetfulness in Neural Networks</h3>
-          <div class="blog-meta">
-              <span class="blog-date">March 2024</span>
-              <span class="blog-category">Machine Learning</span>
-          </div>
-          <div class="blog-content">
-              <p>
-                  In the rapidly evolving world of artificial intelligence, deep unlearning is emerging as a groundbreaking approach that enables models to selectively "forget" certain pieces of data without a complete retrain.
-              </p>
-              <p>
-                  The concept involves isolating and neutralizing the impact of specific data points or classes—imagine, for example, unlearning the "elephant" class from a broad animal classification model.
-              </p>
-              <p>
-                  As research in deep unlearning advances, it holds promise for a wide range of applications—from privacy-preserving machine learning to dynamic model updates.
-              </p>
-          </div>
-      </article>
-
-      <article class="blog-post">
-          <span class="blog-number">02</span>
-          <h3>Asset Life Assessment: Advanced Analytics in Industrial Maintenance</h3>
-          <div class="blog-meta">
-              <span class="blog-date">February 2024</span>
-              <span class="blog-category">Data Analytics</span>
-          </div>
-          <div class="blog-content">
-              <p>
-                  In today's industrial landscape, ensuring the reliability and efficiency of critical assets is essential
-              </p>
-              <p>
-                  The process begins with the computation of a <strong>Conditional Factor (CF)</strong> which serves as an aggregate measure of asset health.
-              </p>
-              <p>
-                  Building on the CF, our model employs a <strong>Weibull Polynomial Analysis</strong> to forecast the asset's degradation over time.
-              </p>
-              <p>
-                  The outcome of this analysis is instrumental in planning preventive maintenance, reducing downtime, and optimizing replacement strategies.
-              </p>
-          </div>
-      </article>
-  </div>
-</section>
-  <!-- FAQ SECTION (Optional) -->
-  <section id="faq" class="section">
-    <h2>FAQ</h2>
-    <div class="faq-item">
-      <h3>What motivated me to pursue a BS in Data Science and Applications from IIT Madras alongside my B.Tech in Electrical Engineering?</h3>
-      <p>I pursued a BS in Data Science and Applications from IIT Madras alongside my B.Tech in Electrical Engineering to build a strong interdisciplinary foundation. Electrical Engineering provides a deep understanding of core technical concepts, while Data Science equips me with the skills to analyze, model, and derive insights from complex data. By combining these fields, I can leverage data-driven approaches to solve engineering problems, optimize systems, and work on cutting-edge technologies like AI, machine learning, and predictive analytics.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Why is it important to work on Machine Learning (ML) projects while studying a Data Science course?</h3>
-      <p>Working on ML projects during a Data Science course is crucial for bridging the gap between theoretical knowledge and practical application. These projects provide hands-on experience in data preprocessing, model selection, hyperparameter tuning, and performance evaluation—skills essential for real-world problem-solving. They also help in understanding the challenges of working with real datasets, such as handling missing data, feature engineering, and model deployment. Additionally, ML projects enhance problem-solving abilities, strengthen portfolios, and improve job prospects by showcasing applied expertise to potential employers.</p>
-    </div>
-  </section>
-
-  <!-- CALL TO ACTION (CTA) SECTION -->
-  <section id="cta" class="section">
-    <h2>Ready to work together?</h2>
-    <p>Let's create something amazing.</p>
-    <button onclick="scrollToSection('contact')">Get in Touch</button>
-  </section>
-
-<!-- RECRUITER FORM SECTION -->
-<section id="recruiter" class="section">
-    <div class="section-content">
-        <h2>Recruiter Form</h2>
-        <form name="submit-to-google-sheet" novalidate>
-            <div class="form-group required">
-                <input name="name" type="text" 
-                       placeholder="Name" 
-                       required 
-                       pattern="[A-Za-z\s]+" 
-                       title="Please enter a valid name">
-                <span class="warning-icon">⚠️</span>
-                <span class="error-message">Please enter your name</span>
+    </header>
+    <main>
+      <section id="home">
+        <div class="wrap intro">
+          <div class="bio">
+            <div class="status"><span></span>Open to research collaborations</div>
+            <h1>Anish Kumar Pal<span>.</span></h1>
+            <p class="role">
+              Research Assistant at
+              <a href="https://www.ee.iitb.ac.in/~infonet/" target="_blank" rel="noopener">IIT Bombay</a>
+            </p>
+            <p class="lead">
+              I use machine learning to study how 6G and satellite networks can carry more traffic while
+              using less energy.
+            </p>
+            <div class="buttons">
+              <a class="btn primary" href="#projects"
+                >Explore projects <svg><use href="#down" /></svg
+              ></a>
+              <a class="btn outline" href="Anish-Kumar-Pal-Resume.pdf" download
+                >Résumé <svg><use href="#download" /></svg
+              ></a>
             </div>
-            
-            <div class="form-group required">
-                <input name="email" 
-                       type="email" 
-                       placeholder="Email" 
-                       required>
-                <span class="warning-icon">⚠️</span>
-                <span class="error-message">Please enter a valid email address</span>
+            <div class="social">
+              <a href="https://github.com/anishpal2235" aria-label="GitHub" title="GitHub"
+                ><svg><use href="#github" /></svg
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/anish-pal-079200229/"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                ><svg><use href="#linkedin" /></svg
+              ></a>
+              <a href="https://orcid.org/0000-0001-6167-1383" aria-label="ORCID" title="ORCID"
+                ><svg><use href="#orcid" /></svg
+              ></a>
+              <a href="mailto:palanish12@gmail.com" aria-label="Email Anish" title="Email Anish"
+                ><svg><use href="#mail" /></svg
+              ></a>
+              <span class="place"
+                ><svg><use href="#pin" /></svg>Mumbai, India</span
+              >
             </div>
-            
-            <div class="form-group">
-                <textarea name="message" 
-                          placeholder="Message (optional)"></textarea>
+          </div>
+          <div class="visual">
+            <canvas
+              id="globe"
+              tabindex="0"
+              aria-label="Interactive Earth and satellite orbits. Drag or use left and right arrow keys to rotate."
+            ></canvas>
+            <button class="motion" aria-label="Pause animation">
+              <svg><use href="#pause" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="projects">
+        <div class="section-head">
+          <h2 id="project-heading">Featured projects</h2>
+          <button class="link" id="all" aria-controls="archive" aria-expanded="false">
+            View all projects <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div id="archive" hidden>
+          <label class="search"
+            ><svg><use href="#search" /></svg
+            ><input
+              type="search"
+              placeholder="Search projects or tools"
+              aria-label="Search projects or tools"
+          /></label>
+          <div id="filters" aria-label="Project categories"></div>
+        </div>
+        <div id="cards"></div>
+        <div id="recent">
+          <div class="section-head">
+            <h3>Recent on GitHub</h3>
+            <a class="link" href="https://github.com/anishpal2235?tab=repositories"
+              >All repositories <svg><use href="#up-right" /></svg
+            ></a>
+          </div>
+        </div>
+        <p id="results" role="status"></p>
+        <div id="more"></div>
+        <noscript><a href="https://github.com/anishpal2235">Explore my projects on GitHub</a></noscript>
+      </section>
+      <section class="tint" id="about">
+        <div class="wrap block about">
+          <img
+            src="images/prof_photo.jpg"
+            width="522"
+            height="458"
+            alt="Anish Kumar Pal"
+            loading="lazy"
+          />
+          <div>
+            <h2>About me</h2>
+            <p>
+              I’m an M.Tech student in Communication Engineering and a Research Assistant at
+              <a href="https://www.ee.iitb.ac.in/~infonet/">Infonet Lab, IIT Bombay</a>. I study how 5G
+              and 6G networks decide where to process traffic as demand changes.
+            </p>
+            <p>
+              Before moving to Mumbai, I built models at Rugged Monitoring to estimate how much useful
+              life electrical equipment had left. Today, I’m interested in a related question for
+              wireless systems. When can a network switch off idle resources without slowing people down?
+            </p>
+            <div class="tags">
+              <span>Python</span><span>PyTorch</span><span>MATLAB</span><span>C++</span><span>CUDA</span
+              ><span>TensorFlow</span>
             </div>
-            
-            <button type="submit">Send</button>
+            <a class="link" href="Anish-Kumar-Pal-Resume.pdf" target="_blank" rel="noopener"
+              >View full résumé <svg><use href="#up-right" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block split" id="experience">
+        <div>
+          <h2>Experience</h2>
+          <ol>
+            <li>
+              <small>Jul 2025 — Present</small>
+              <h3>Research Assistant</h3>
+              Infonet Lab, IIT Bombay
+              <p>
+                Optimizing how wireless networks route user traffic and investigating energy savings in
+                6G systems.
+              </p>
+            </li>
+            <li>
+              <small>Jul 2024 — Jul 2025</small>
+              <h3>Data Scientist</h3>
+              Rugged Monitoring, Hyderabad
+              <p>
+                Built predictive maintenance models that use asset health data to estimate remaining
+                life.
+              </p>
+            </li>
+            <li>
+              <small>May — Jul 2023</small>
+              <h3>Project Intern</h3>
+              Rugged Monitoring, Hyderabad
+              <p>Developed health indices for cables and motors.</p>
+            </li>
+            <li>
+              <small>May — Jul 2023</small>
+              <h3>Research Intern</h3>
+              IIT Bhubaneswar
+              <p>Modeled the relationship between motors, propellers and thrust coefficients.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h2>Education</h2>
+          <ol>
+            <li>
+              <small>2025 — 2028 (expected)</small>
+              <h3>M.Tech in Communication Engineering</h3>
+              Indian Institute of Technology Bombay
+            </li>
+            <li>
+              <small>2021 — 2026</small>
+              <h3>Diploma in Data Science &amp; Applications</h3>
+              Indian Institute of Technology Madras
+            </li>
+            <li>
+              <small>2020 — 2024</small>
+              <h3>B.Tech in Electrical Engineering</h3>
+              IIEST Shibpur
+            </li>
+          </ol>
+          <h3>Highlights</h3>
+          <p>
+            Top 1% in GATE Data Science &amp; AI, 2025<br />Qualified GATE Computer Science, 2025<br />Qualified
+            the Pre-Regional Mathematical Olympiad, 2019
+          </p>
+        </div>
+      </section>
+      <section class="tint" id="writing">
+        <div class="wrap block">
+          <h2>Writing</h2>
+          <details>
+            <summary><small>Mar 2024</small>Can a neural network forget an elephant?</summary>
+            <p>
+              Imagine a classifier that recognizes dozens of animals. You want it to forget what an
+              elephant looks like, but you still need it to tell a zebra from a horse. Deleting the
+              elephant images from the training set leaves the trained weights unchanged.
+            </p>
+            <p>
+              Machine unlearning asks whether we can update those weights selectively. One way to test
+              the result is to compare it with a second model trained from scratch without any elephants.
+            </p>
+            <p>
+              The other classes matter just as much. A model that guesses randomly on every image has
+              forgotten elephants, but it has also lost everything worth keeping.
+            </p>
+          </details>
+          <details>
+            <summary><small>Feb 2024</small>How much life is left in an electrical asset?</summary>
+            <p>
+              Two motors installed on the same day can age at very different rates. A maintenance team
+              needs a way to see the difference before either one fails.
+            </p>
+            <p>
+              Our starting point was a condition factor, a single measure of health that combines several
+              observations. We then used Weibull polynomial analysis to model how that measure changes
+              over time.
+            </p>
+            <p>
+              The resulting curve helps a team decide which asset to inspect first. New measurements can
+              shift that estimate, so the curve is most useful when we update it as conditions change.
+            </p>
+          </details>
+          <details id="faq">
+            <summary>
+              <small>FAQ</small>Why study electrical engineering and data science together?
+            </summary>
+            <p>
+              Electrical engineering taught me what a sensor reading means physically. Data science gave
+              me tools to spot patterns across thousands of readings. I needed both to work on equipment
+              health, and now I use both to study wireless networks.
+            </p>
+          </details>
+          <details>
+            <summary><small>FAQ</small>What do hands-on ML projects teach you?</summary>
+            <p>
+              In a course, the data and the evaluation metric often come with the problem. On a project,
+              I have to choose what to measure, handle missing observations and test whether the result
+              holds up under new conditions.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="wrap block split" id="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p>
+            Interested in wireless research, a project collaboration or an opportunity? I’d love to hear
+            from you.
+          </p>
+          <div class="email">
+            <a href="mailto:palanish12@gmail.com">palanish12@gmail.com</a
+            ><button id="copy" class="icon" aria-label="Copy email address" title="Copy email address">
+              <svg><use href="#copy-icon" /></svg>
+            </button>
+          </div>
+          <span id="feedback" role="status"></span>
+          <a href="tel:+919981513582">+91 99815 13582</a>
+        </div>
+        <form>
+          <label
+            >Your name<input name="name" required autocomplete="name" maxlength="80" pattern=".*\S.*"
+          /></label>
+          <label>Message<textarea name="message" required maxlength="1200" rows="4"></textarea></label>
+          <button class="btn primary" type="submit">
+            Open email draft <svg><use href="#up-right" /></svg>
+          </button>
+          <small>Review and send using your email app.</small>
         </form>
-    </div>
-</section>
-  
-  <!-- Success Popup -->
-  <div id="success-popup" class="popup">
-    <div class="popup-content">
-      <div class="success-checkmark">
-        <div class="check-icon">
-          <span class="icon-line line-tip"></span>
-          <span class="icon-line line-long"></span>
-          <div class="icon-circle"></div>
-          <div class="icon-fix"></div>
-        </div>
-      </div>
-      <p>Details submitted successfully!</p>
-    </div>
-  </div>
-  
-  <!-- Error Popup -->
-  <div id="error-popup" class="popup error">
-    <div class="popup-content">
-      <div class="error-icon">
-        <div class="error-x">
-          <div class="error-line-1"></div>
-          <div class="error-line-2"></div>
-        </div>
-        <div class="error-circle"></div>
-      </div>
-      <p class="error-message"></p>
-      <p>Details not submitted. Please try again.</p>
-    </div>
-  </div>
-  
-  
-
-  <!-- FOOTER -->
-  <footer>
-    <p>&copy; 2025 Anish Kumar Pal. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
-  <script>
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbwcBnIPpmL5-d3Tcqfpjki_hw7n4XCOLhYI_khS8SXQOfwOU6dsXpZr8vE1HHTm5hczxw/exec'
-    const form = document.forms['submit-to-google-sheet']
-  
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-        .then(response => console.log('Success!', response))
-        .catch(error => console.error('Error!', error.message))
-    })
-  </script>
-</body>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Anish Kumar Pal</span
+      ><a href="#home"
+        >Back to top <svg><use href="#down" /></svg
+      ></a>
+    </footer>
+    <dialog aria-labelledby="project-title">
+      <button class="icon" id="dismiss" aria-label="Close project">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div id="detail"></div>
+    </dialog>
+  </body>
 </html>

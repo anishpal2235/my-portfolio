@@ -1,122 +1,181 @@
-// Smooth scroll for navbar links
-document.querySelectorAll('nav ul li a').forEach(link => {
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      const targetId = this.getAttribute('href').substring(1);
-      scrollToSection(targetId);
-    });
-  });
-  
-  function scrollToSection(id) {
-    const section = document.getElementById(id);
-    if (section) {
-      window.scroll({
-        top: section.offsetTop - 60, // adjust for fixed navbar height
-        behavior: 'smooth'
-      });
-    }
-  }
-  
-  // Dark/Light mode toggle
-  const modeToggle = document.getElementById('modeToggle');
-  modeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    modeToggle.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
-  });
-  
-  // Optimize animation trigger with Intersection Observer
-  const animationObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = 1;
-        entry.target.style.transform = 'translateY(0)';
-        animationObserver.unobserve(entry.target); // Stop observing once animated
-      }
-    });
-  }, { threshold: 0.1 });
+const $ = (selector) => document.querySelector(selector);
+const svg = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 
-  document.querySelectorAll('.section').forEach(el => {
-    animationObserver.observe(el);
-  });
-  
-// Form Validation
-document.addEventListener('DOMContentLoaded', function() {
-    const form = document.forms['submit-to-google-sheet'];
-    const requiredInputs = form.querySelectorAll('.form-group.required input');
+function themeButton() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("#theme").innerHTML = svg(dark ? "sun" : "moon");
+  $("#theme").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+themeButton();
+$("#theme").onclick = () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.theme = theme;
+  } catch {}
+  themeButton();
+};
 
-    // Remove all error states when the page loads
-    requiredInputs.forEach(input => {
-        input.parentElement.classList.remove('show-error');
-    });
-
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbzIJ9xaHUF-f6aWVQVAiQZJ93Hc5pdUYQkxj6TKAEjRKmDhzUHTD0DOzEDo0SjqFfWHXQ/exec'; // Ensure this is the correct URL
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        let isValid = true;
-        let errorMessage = '';
-        
-        // Validate name
-        const nameInput = form.querySelector('input[name="name"]');
-        if (!nameInput.value.trim()) {
-            isValid = false;
-            nameInput.parentElement.classList.add('show-error');
-            errorMessage = 'Please enter your name';
-        } else if (!/^[A-Za-z\s]+$/.test(nameInput.value.trim())) {
-            isValid = false;
-            nameInput.parentElement.classList.add('show-error');
-            errorMessage = 'Please enter a valid name';
-        }
-
-        // Validate email
-        const emailInput = form.querySelector('input[name="email"]');
-        if (!emailInput.value.trim()) {
-            isValid = false;
-            emailInput.parentElement.classList.add('show-error');
-            errorMessage = errorMessage ? 'Please fill in all required fields' : 'Please enter your email';
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
-            isValid = false;
-            emailInput.parentElement.classList.add('show-error');
-            errorMessage = errorMessage ? 'Please fill in all required fields' : 'Please enter a valid email address';
-        }
-
-        if (!isValid) {
-            showErrorPopup(errorMessage);
-            return;
-        }
-
-        // If form is valid, show success message
-        showSuccessPopup();
-        form.reset();
-    });
-
-    // Clear error state when user starts typing in an invalid field
-    requiredInputs.forEach(input => {
-        input.addEventListener('input', function() {
-            if (this.parentElement.classList.contains('show-error')) {
-                if (this.value.trim()) {
-                    this.parentElement.classList.remove('show-error');
-                }
-            }
-        });
-    });
+function menu(open) {
+  $("#toggle").setAttribute("aria-expanded", open);
+  $("#toggle").innerHTML = svg(open ? "close" : "menu");
+  $("#nav").classList.toggle("open", open);
+}
+$("#toggle").onclick = () => menu(!$("#nav").classList.contains("open"));
+document.addEventListener("click", (e) => {
+  if (!e.composedPath().includes($("#toggle")) && $("#nav").classList.contains("open")) menu(false);
 });
-
-function showErrorPopup(message) {
-    const popup = document.getElementById('error-popup');
-    const errorMessage = popup.querySelector('.error-message');
-    errorMessage.textContent = message;
-    popup.classList.add('show');
-    
-    setTimeout(() => {
-        popup.classList.remove('show');
-    }, 3000);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("#nav").classList.contains("open")) {
+    menu(false);
+    $("#toggle").focus();
+  }
+});
+const navigation = [...document.querySelectorAll("nav a, .actions a")];
+function activeSection() {
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atEnd
+    ? navigation.at(-1)
+    : navigation.findLast(
+        (a) => $(a.hash).getBoundingClientRect().top <= Math.max(90, innerHeight * 0.25),
+      );
+  for (const link of navigation) {
+    if (current === link) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
 }
+window.addEventListener("scroll", activeSection, { passive: true });
+window.addEventListener("resize", activeSection);
 
-function showSuccessPopup() {
-    const popup = document.getElementById('success-popup');
-    popup.classList.add('show');
-    
-    setTimeout(() => {
-        popup.classList.remove('show');
-    }, 3000);
+const dialog = $("dialog");
+const tags = (project) =>
+  `<div class="tags">${project.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>`;
+const cover = (project) =>
+  project.cover ? `<img class="cover" src="images/${project.cover}.webp" alt="">` : "";
+function showProject(project) {
+  $("#detail").innerHTML = `
+    ${cover(project)}
+    <div class="description">
+      <small>${project.category}</small>
+      <h2 id="project-title">${project.title}</h2>
+      <p>${project.summary}</p><p>${project.detail}</p>
+      ${project.figure ? `<a href="images/${project.figure}" target="_blank" rel="noopener" class="link">View project figure ${svg("up-right")}</a>` : ""}
+      ${project.source ? `<a href="${project.source[1]}" target="_blank" rel="noopener" class="link">${project.source[0]} ${svg("up-right")}</a>` : ""}
+      ${tags(project)}
+      ${project.repo ? `<a class="btn primary" href="https://github.com/anishpal2235/${project.repo}" target="_blank" rel="noopener">${svg("github")} View on GitHub ${svg("up-right")}</a>` : ""}
+    </div>`;
+  dialog.showModal();
+  dialog.scrollTop = 0;
 }
+$("#dismiss").onclick = () => dialog.close();
+dialog.onclick = (event) => {
+  if (event.target === dialog) dialog.close();
+};
+
+function projectButton(project, featured) {
+  const button = document.createElement("button");
+  button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-label", "Read about " + project.title);
+  button.className = featured ? "card" : "row";
+  button.innerHTML = featured
+    ? `
+    ${cover(project)}
+    <div class="card-copy">
+      <h3>${project.title}${svg("up-right")}</h3>
+      <p>${project.summary}</p>
+      ${tags(project)}
+    </div>`
+    : `
+    <div><small>${project.category}</small><h3>${project.title}</h3></div>
+    ${tags(project)}${svg("up-right")}`;
+  button.onclick = () => showProject(project);
+  return button;
+}
+for (const project of projects.filter((p) => p.cover)) $("#cards").append(projectButton(project, true));
+
+for (const project of projects.filter((p) => p.repo).slice(0, 3))
+  $("#recent").append(projectButton(project, false));
+
+const search = $("#archive input");
+let category = "All";
+function renderArchive() {
+  const query = search.value.trim().toLowerCase();
+  const filtered = projects.filter((p) => {
+    const text = [p.title, p.category, p.summary, p.detail, ...p.tags, p.repo].join(" ").toLowerCase();
+    return (category === "All" || category === p.category) && text.includes(query);
+  });
+  $("#more").replaceChildren(...filtered.map((project) => projectButton(project, false)));
+  $("#results").textContent = filtered.length
+    ? filtered.length + (filtered.length === 1 ? " project" : " projects")
+    : "No projects found. Try a different keyword or category.";
+  for (const button of $("#filters").children)
+    button.setAttribute("aria-pressed", button.textContent === category);
+}
+for (const name of new Set(["All", ...projects.map((p) => p.category)])) {
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.onclick = () => {
+    category = name;
+    renderArchive();
+  };
+  $("#filters").append(button);
+}
+search.oninput = renderArchive;
+$("#all").onclick = () => {
+  const expanded = $("#archive").hidden;
+  $("#archive").hidden = !expanded;
+  $("#cards").hidden = expanded;
+  $("#recent").hidden = expanded;
+  $("#more").hidden = !expanded;
+  $("#results").hidden = !expanded;
+  $("#all").setAttribute("aria-expanded", expanded);
+  $("#project-heading").textContent = expanded ? "All projects" : "Featured projects";
+  $("#all").innerHTML = expanded ? "Show featured " + svg("close") : "View all projects " + svg("arrow");
+  category = "All";
+  search.value = "";
+  if (expanded) renderArchive();
+  $("#projects").scrollIntoView();
+};
+
+const email = $(".email a").textContent;
+let timer;
+$("#copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(email);
+    $("#feedback").textContent = "Email copied";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($(".email a"));
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    $("#feedback").textContent = "Email selected. Use your device’s Copy command.";
+  }
+  clearTimeout(timer);
+  timer = setTimeout(() => ($("#feedback").textContent = ""), 3500);
+};
+const form = $("form");
+const message = form.elements.message;
+message.oninput = () => message.setCustomValidity(message.value.trim() ? "" : "Please enter a message.");
+form.onsubmit = (event) => {
+  event.preventDefault();
+  const name = form.elements.name.value.trim();
+  const subject = encodeURIComponent("Portfolio inquiry from " + name);
+  const body = encodeURIComponent(message.value.trim() + "\n\n" + name);
+  location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+};
+
+// Preserve links to sections from the previous site.
+const aliases = {
+  portfolio: "projects",
+  "case-studies": "projects",
+  blog: "writing",
+  cta: "contact",
+  recruiter: "contact",
+};
+function oldLink() {
+  const id = aliases[location.hash.slice(1)];
+  if (id) document.getElementById(id)?.scrollIntoView();
+}
+window.addEventListener("hashchange", oldLink);
+oldLink();
+activeSection();
