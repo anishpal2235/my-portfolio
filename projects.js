@@ -93,6 +93,7 @@ const projects = [
   },
   {
     title: "Audio denoising",
+    paper: "paper-Speech",
     category: "Signal processing",
     tags: ["U-Net", "DSP", "Flask"],
     summary: "A comparison of neural and classical methods for cleaning noisy recordings.",
@@ -101,6 +102,7 @@ const projects = [
   },
   {
     title: "Batch size trade-offs",
+    paper: "paper-Batches",
     category: "Machine learning",
     tags: ["PyTorch", "MNIST", "CIFAR-10"],
     summary: "An experiment on how training batch size affects convergence and generalization.",
@@ -151,6 +153,7 @@ const projects = [
   },
   {
     title: "Vegetation encroachment",
+    paper: "paper-Vegetation",
     category: "Machine learning",
     tags: ["SVM", "Remote sensing"],
     figure: "Veg_Encroachment.png",
@@ -160,6 +163,7 @@ const projects = [
   },
   {
     title: "Electrical asset life assessment",
+    paper: "paper-Assets",
     category: "Data science",
     tags: ["Regression", "Predictive maintenance"],
     figure: "RLA.jpeg",

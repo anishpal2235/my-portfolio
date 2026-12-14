@@ -24,10 +24,24 @@
         if (localStorage.theme === "dark") document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=portrait2" />
+    <link rel="stylesheet" href="styles.css?v=research" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Anish Kumar Pal",
+        "url": "https://anishresearch.tech/",
+        "sameAs": [
+          "https://orcid.org/0000-0001-6167-1383",
+          "https://scholar.google.co.in/citations?user=2qNyTawAAAAJ&hl=en",
+          "https://github.com/anishpal2235",
+          "https://www.linkedin.com/in/anish-pal-079200229/"
+        ]
+      }
+    </script>
     <script defer src="portrait.js?v=2"></script>
-    <script defer src="projects.js"></script>
-    <script defer src="script.js"></script>
+    <script defer src="projects.js?v=research"></script>
+    <script defer src="script.js?v=research"></script>
     <script defer src="land.js"></script>
     <script defer src="globe.js"></script>
   </head>
@@ -71,6 +85,10 @@
           d="M3.4 1.5h17.2a1.9 1.9 0 0 1 1.9 1.9v17.2a1.9 1.9 0 0 1-1.9 1.9H3.4a1.9 1.9 0 0 1-1.9-1.9V3.4a1.9 1.9 0 0 1 1.9-1.9Zm1.3 8h3.1v10H4.7Zm1.55-5.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm4 5.1h3v1.37c.43-.84 1.43-1.62 3-1.62 3.2 0 3.8 2.04 3.8 4.74v5.51h-3.13v-4.9c0-1.17-.02-2.68-1.64-2.68-1.64 0-1.9 1.28-1.9 2.6v4.98h-3.13Z"
         />
       </symbol>
+      <symbol id="scholar" viewBox="0 0 24 24">
+        <path d="m1 9 11-6 11 6-11 6Z" fill="currentColor" stroke-width="1" />
+        <path d="M5 12v5q7 6 14 0v-5M22 10v6" />
+      </symbol>
       <symbol id="orcid" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none" />
         <path stroke="var(--paper)" d="M7 10v7m4-10h2a5 5 0 0 1 0 10h-2Z" />
@@ -94,6 +112,7 @@
         <nav aria-label="Main" id="nav">
           <a href="#home" aria-current="location">Home</a>
           <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#writing">Writing</a>
@@ -149,7 +168,20 @@
                 title="LinkedIn"
                 ><svg><use href="#linkedin" /></svg
               ></a>
-              <a href="https://orcid.org/0000-0001-6167-1383" aria-label="ORCID" title="ORCID"
+              <a
+                href="https://scholar.google.co.in/citations?user=2qNyTawAAAAJ&amp;hl=en"
+                target="_blank"
+                rel="me noopener"
+                aria-label="Google Scholar"
+                title="Google Scholar"
+                ><svg><use href="#scholar" /></svg
+              ></a>
+              <a
+                href="https://orcid.org/0000-0001-6167-1383"
+                target="_blank"
+                rel="me noopener"
+                aria-label="ORCID"
+                title="ORCID"
                 ><svg><use href="#orcid" /></svg
               ></a>
               <a href="mailto:palanish12@gmail.com" aria-label="Email Anish" title="Email Anish"
@@ -201,6 +233,122 @@
         <p id="results" role="status"></p>
         <div id="more"></div>
         <noscript><a href="https://github.com/anishpal2235">Explore my projects on GitHub</a></noscript>
+      </section>
+      <section class="wrap block" id="research" aria-labelledby="research-title">
+        <div class="section-head">
+          <h2 id="research-title">Research &amp; preprints</h2>
+          <div class="profiles">
+            <a
+              href="https://scholar.google.co.in/citations?user=2qNyTawAAAAJ&amp;hl=en"
+              target="_blank"
+              rel="me noopener"
+              ><svg><use href="#scholar" /></svg>Google Scholar <svg><use href="#up-right" /></svg
+            ></a>
+            <a href="https://orcid.org/0000-0001-6167-1383" target="_blank" rel="me noopener"
+              ><svg><use href="#orcid" /></svg>ORCID <svg><use href="#up-right" /></svg
+            ></a>
+          </div>
+        </div>
+        <p class="research-intro">
+          At IIT Bombay, I study how to route traffic through wireless networks using queueing theory and
+          reinforcement learning. My preprints also explore signal processing, electrical equipment and
+          how neural networks learn.
+        </p>
+        <article id="paper-Speech" data-venue="Research Square">
+          <div class="paper-meta">
+            <time datetime="2026-06-24">24 Jun 2026</time>
+            <span>Research Square</span>
+          </div>
+          <div class="paper-info">
+            <h3>
+              <a href="https://doi.org/10.21203/rs.3.rs-10124287/v1" target="_blank" rel="noopener"
+                >A Hybrid DSP–Machine Learning Framework for Speech Enhancement and Image Restoration</a
+              >
+            </h3>
+            <p>
+              I compare classical filters, neural networks and combinations of the two for cleaning up
+              noisy speech and restoring degraded images.
+            </p>
+            <div class="paper-actions">
+              <a
+                href="https://doi.org/10.21203/rs.3.rs-10124287/v1"
+                class="link"
+                target="_blank"
+                rel="noopener"
+                >Read preprint <svg><use href="#up-right" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article id="paper-Assets" data-venue="engrXiv">
+          <div class="paper-meta">
+            <time datetime="2026-06-22">22 Jun 2026</time>
+            <span>engrXiv</span>
+          </div>
+          <div class="paper-info">
+            <h3>
+              <a href="https://doi.org/10.31224/7381" target="_blank" rel="noopener"
+                >An Integrated Health Index, Remaining Life Assessment, and Probability of Failure
+                Framework for Critical Electrical Assets</a
+              >
+            </h3>
+            <p>
+              I combine equipment health, estimated remaining life and failure probability to help
+              maintenance teams decide which electrical assets need attention first.
+            </p>
+            <div class="paper-actions">
+              <a href="https://doi.org/10.31224/7381" class="link" target="_blank" rel="noopener"
+                >Read preprint <svg><use href="#up-right" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article id="paper-Vegetation" data-venue="engrXiv">
+          <div class="paper-meta">
+            <time datetime="2026-06-22">22 Jun 2026</time>
+            <span>engrXiv</span>
+          </div>
+          <div class="paper-info">
+            <h3>
+              <a href="https://doi.org/10.31224/7380" target="_blank" rel="noopener"
+                >Detecting Vegetation Encroachment Along Power Lines with Handcrafted Features and an
+                RBF-SVM Classifier</a
+              >
+            </h3>
+            <p>
+              I test whether a support vector machine can flag vegetation near power lines using visual
+              features extracted from inspection images.
+            </p>
+            <div class="paper-actions">
+              <a href="https://doi.org/10.31224/7380" class="link" target="_blank" rel="noopener"
+                >Read preprint <svg><use href="#up-right" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+        <article id="paper-Batches" data-venue="engrXiv">
+          <div class="paper-meta">
+            <time datetime="2026-06-18">18 Jun 2026</time>
+            <span>engrXiv</span>
+          </div>
+          <div class="paper-info">
+            <h3>
+              <a href="https://doi.org/10.31224/7356" target="_blank" rel="noopener"
+                >Large Batch vs. Small Batch Training: Generalization Tradeoffs in Deep Neural
+                Networks</a
+              >
+            </h3>
+            <p>
+              I examine how the number of examples in each training step affects how well a neural
+              network performs on unseen data.
+            </p>
+            <div class="paper-actions">
+              <a href="https://doi.org/10.31224/7356" class="link" target="_blank" rel="noopener"
+                >Read preprint <svg><use href="#up-right" /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
       </section>
       <section class="tint" id="about">
         <div class="wrap block about">

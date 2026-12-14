@@ -53,17 +53,20 @@ const tags = (project) =>
 const cover = (project) =>
   project.cover ? `<img class="cover" src="images/${project.cover}.webp" alt="">` : "";
 function showProject(project) {
+  const paper = project.paper && document.getElementById(project.paper);
   $("#detail").innerHTML = `
     ${cover(project)}
     <div class="description">
       <small>${project.category}</small>
       <h2 id="project-title">${project.title}</h2>
       <p>${project.summary}</p><p>${project.detail}</p>
+      ${paper ? `<a href="#${paper.id}" class="link related-paper">Related preprint ${svg("arrow")}</a>` : ""}
       ${project.figure ? `<a href="images/${project.figure}" target="_blank" rel="noopener" class="link">View project figure ${svg("up-right")}</a>` : ""}
       ${project.source ? `<a href="${project.source[1]}" target="_blank" rel="noopener" class="link">${project.source[0]} ${svg("up-right")}</a>` : ""}
       ${tags(project)}
       ${project.repo ? `<a class="btn primary" href="https://github.com/anishpal2235/${project.repo}" target="_blank" rel="noopener">${svg("github")} View on GitHub ${svg("up-right")}</a>` : ""}
     </div>`;
+  $("#detail .related-paper")?.addEventListener("click", () => dialog.close());
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -179,3 +182,45 @@ function oldLink() {
 window.addEventListener("hashchange", oldLink);
 oldLink();
 activeSection();
+
+// Build citations from the visible records so each title and DOI stays in sync.
+for (const article of document.querySelectorAll("#research article")) {
+  const link = article.querySelector("h3 a");
+  const year = article.querySelector("time").dateTime.slice(0, 4);
+  const citation = `@misc{Pal${year}${article.id.slice(6)},
+  author = {Pal, Anish Kumar},
+  title = {{${link.textContent.trim().replace(/\s+/g, " ").replaceAll("–", "--")}}},
+  year = {${year}},
+  howpublished = {${article.dataset.venue}},
+  note = {Preprint},
+  doi = {${link.pathname.slice(1)}},
+  url = {${link.href}}
+}`;
+  const button = document.createElement("button");
+  button.innerHTML = svg("copy-icon") + "Copy BibTeX";
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  article.querySelector(".paper-actions").append(button, status);
+  let timer;
+  button.onclick = async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(citation);
+      status.textContent = "Copied";
+      timer = setTimeout(() => (status.textContent = ""), 2500);
+    } catch {
+      let field = article.querySelector("textarea");
+      if (!field) {
+        field = document.createElement("textarea");
+        field.readOnly = true;
+        field.rows = 9;
+        field.setAttribute("aria-label", "BibTeX citation");
+        field.value = citation;
+        article.querySelector(".paper-info").append(field);
+      }
+      field.focus();
+      field.select();
+      status.textContent = "Citation selected for copying";
+    }
+  };
+}
