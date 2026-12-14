@@ -636,6 +636,10 @@ html:has(dialog[open]) {
   aspect-ratio: 522/458;
   height: auto;
 }
+#portrait img {
+  object-fit: cover;
+  object-position: center 25%;
+}
 #portrait canvas {
   cursor: crosshair;
   touch-action: pan-y pinch-zoom;
@@ -750,9 +754,6 @@ li h3 {
 li p {
   font-size: 15px;
   margin: 6px 0 !important;
-}
-ol + h3 {
-  margin-top: 40px;
 }
 #writing h2 {
   margin-bottom: 28px;
