@@ -25,6 +25,8 @@
       } catch {}
     </script>
     <link rel="stylesheet" href="styles.css?v=research" />
+    <link rel="stylesheet" href="chat/chat.css" />
+    <script type="module" src="chat/chat.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -562,5 +564,63 @@
       <div id="detail"></div>
     </dialog>
     <dialog id="portrait-view" aria-label="Expanded portrait of Anish Kumar Pal"></dialog>
+    <button
+      id="ask"
+      aria-label="Ask about Anish"
+      aria-haspopup="dialog"
+      aria-controls="assistant"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 11.5a9 9 0 0 1-9 9H4l1.5-3.1A9 9 0 1 1 21 11.5Z" />
+        <path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.6" /></svg
+      ><span>Ask about Anish</span>
+    </button>
+    <dialog id="assistant" aria-labelledby="chat-title">
+      <div class="chat-bar">
+        <img src="images/anish.webp" width="42" height="42" alt="" />
+        <div>
+          <h2 id="chat-title">Ask about Anish</h2>
+          <small>Portfolio assistant</small>
+        </div>
+        <button class="icon" id="chat-reset" aria-label="Clear conversation" title="Clear conversation">
+          <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></svg>
+        </button>
+        <button class="icon" id="chat-close" aria-label="Close chat">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="chat-scroll">
+        <div id="chat-intro">
+          <p>What would you like to know about Anish?</p>
+          <div id="suggestions">
+            <button>What does he research at IIT Bombay?</button>
+            <button>Which projects use machine learning?</button>
+            <button>What papers has he written?</button>
+            <button>How can I contact him?</button>
+          </div>
+        </div>
+        <div role="log" aria-label="Conversation" aria-live="polite" id="chat-log"></div>
+      </div>
+      <form id="chat-form">
+        <div class="composer">
+          <textarea
+            aria-label="Ask a question"
+            placeholder="Ask a question…"
+            rows="1"
+            required
+            maxlength="500"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" aria-label="Send question" disabled>
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <small
+          >Gemini receives your question and the previous one. Avoid private details. Check important
+          answers.</small
+        >
+      </form>
+    </dialog>
   </body>
 </html>

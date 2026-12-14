@@ -1,6 +1,20 @@
 # Anish Kumar Pal · Research portfolio
 
-[anishresearch.tech](https://anishresearch.tech) runs on GitHub Pages. The site is plain HTML, CSS and JavaScript. No build, API credentials or runtime package installation are required.
+[anishresearch.tech](https://anishresearch.tech) runs on GitHub Pages. The public site uses HTML, CSS and JavaScript. A separate Cloudflare Worker answers questions using Cloudflare D1 and Gemini. The front end needs no API key.
+
+## Ask about Anish
+
+The chat panel sends the current and previous question to the Worker. It reads public records from D1, selects relevant material and asks Gemini for an answer with source IDs. The page renders plain text and adds links only from the local record list. The application does not store chat history in D1 or browser storage. Google processes the submitted text under the project's Gemini API terms. Visitors should avoid confidential information. Reset clears the conversation on the page.
+
+The browser uses local search on preview hosts or if the service is unavailable. Production limits requests per visitor and across the site using Workers rate limiting. These limits apply per Cloudflare location. Check the Gemini project's quotas separately.
+
+### Update the knowledge base
+
+1. Edit the profile records in `backend/build.mjs` when the résumé, dates or personal information change. Projects, preprints and writing are extracted from `projects.js` and `index.html`. Only include material intended for public release.
+2. Run `node backend/build.mjs` with Node 24 from the repository root. This regenerates a local SQLite database, `backend/seed.sql` and the browser snapshot in `chat/records.js`. Run `node --test backend/check.test.mjs` and review changes.
+3. After signing into the appropriate Cloudflare account with Wrangler, run `npx wrangler d1 execute anish-portfolio-knowledge --remote --file backend/seed.sql --yes --config backend/wrangler.jsonc`. The script syncs the dedicated portfolio table, including removing records no longer present in the source.
+4. Deploy Worker changes with `npx wrangler deploy --config backend/wrangler.jsonc`. Rotate the Gemini secret with `npx wrangler secret put GEMINI_API_KEY --config backend/wrangler.jsonc` using its private input prompt. Never put the key in source files, GitHub Pages or browser code.
+5. Publish the updated front end and snapshot to GitHub Pages. Deploy the Worker separately when changing its model, search logic or bindings.
 
 ## Local preview
 
