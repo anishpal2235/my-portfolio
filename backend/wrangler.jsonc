@@ -5,6 +5,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },
+  "triggers": { "crons": ["*/30 * * * *"] },
   "vars": { "GEMINI_MODEL": "gemini-3.1-flash-lite" },
   "d1_databases": [{
     "binding": "DB",
@@ -12,6 +13,7 @@
     "database_id": "e62c77da-d74d-43f4-b106-5f734912d223"
   }],
   "ratelimits": [
+    { "name": "HIT_LIMIT", "namespace_id": "22037", "simple": { "limit": 30, "period": 60 } },
     { "name": "VISITOR_LIMIT", "namespace_id": "22035", "simple": { "limit": 6, "period": 60 } },
     { "name": "SITE_LIMIT", "namespace_id": "22036", "simple": { "limit": 12, "period": 60 } }
   ]

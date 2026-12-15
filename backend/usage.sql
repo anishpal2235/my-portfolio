@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS page_views (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  total INTEGER NOT NULL DEFAULT 0
+);
+INSERT OR IGNORE INTO page_views (id) VALUES (1);
+
+CREATE TABLE IF NOT EXISTS chat_visits (
+  visitor TEXT PRIMARY KEY,
+  used INTEGER NOT NULL,
+  expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS chat_expiry ON chat_visits(expires);

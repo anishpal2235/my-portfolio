@@ -1,6 +1,6 @@
 import records from "./chat/records.js";
 import { search } from "./chat/search.js";
-import { portfolioAnswer } from "./chat/answer.js";
+import { portfolioAnswer } from "./chat/answer.js?v=visits";
 import { openGame } from "./signal.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -252,7 +252,9 @@ async function ask(parent, question) {
   parent.replaceChildren();
   line(
     parent,
-    result.local ? "Local portfolio search · Gemini unavailable" : "Gemini · Portfolio assistant",
+    result.local
+      ? "Local portfolio search · " + (result.reason || "Gemini unavailable")
+      : "Gemini · Portfolio assistant",
     "hint",
   );
   line(parent, result.answer);

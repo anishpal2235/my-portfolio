@@ -21,12 +21,19 @@
     <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
-        if (localStorage.theme === "dark") document.documentElement.dataset.theme = "dark";
+        const saved = localStorage.theme;
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
       } catch {}
+      if (location.hostname === "homepages.iitb.ac.in" && !document.documentElement.dataset.theme) {
+        const hour = new Date().getHours();
+        document.documentElement.dataset.theme = hour >= 16 || hour < 8 ? "dark" : "light";
+        document.documentElement.dataset.themeMode = "auto";
+      }
     </script>
-    <link rel="stylesheet" href="styles.css?v=terminal" />
+    <link rel="stylesheet" href="styles.css?v=visits" />
     <link rel="stylesheet" href="chat/chat.css?v=2" />
-    <script type="module" src="chat/chat.js?v=3"></script>
+    <script type="module" src="chat/chat.js?v=visits"></script>
+    <script type="module" src="activity.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +50,7 @@
     </script>
     <script defer src="portrait.js?v=2"></script>
     <script defer src="projects.js?v=research"></script>
-    <script defer src="script.js?v=terminal"></script>
+    <script defer src="script.js?v=visits"></script>
     <script defer src="land.js"></script>
     <script defer src="globe.js"></script>
   </head>
@@ -561,7 +568,9 @@
       </section>
     </main>
     <footer class="wrap">
-      <span>© 2026 Anish Kumar Pal</span><a href="terminal.html">Terminal</a
+      <span>© 2026 Anish Kumar Pal</span>
+      <span data-hits hidden title="Page loads across both sites since tracking began"></span>
+      <a href="terminal.html">Terminal</a
       ><a href="#home"
         >Back to top <svg><use href="#down" /></svg
       ></a>

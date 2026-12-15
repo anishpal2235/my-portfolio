@@ -480,6 +480,20 @@ footer {
 .status {
   color: var(--accent);
 }
+footer [data-hits] {
+  color: var(--accent);
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  footer .keys {
+    display: none;
+  }
+}
+@media (max-width: 375px) {
+  footer button[data-cmd="help"] {
+    display: none;
+  }
+}
 .elapsed {
   margin-left: auto;
 }

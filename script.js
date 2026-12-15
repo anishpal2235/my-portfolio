@@ -7,7 +7,22 @@ function themeButton() {
   $("#theme").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
 }
 themeButton();
+if (document.documentElement.dataset.themeMode === "auto") {
+  const syncTheme = () => {
+    if (document.documentElement.dataset.themeMode !== "auto") return;
+    const hour = new Date().getHours();
+    const theme = hour >= 16 || hour < 8 ? "dark" : "light";
+    if (document.documentElement.dataset.theme !== theme) {
+      document.documentElement.dataset.theme = theme;
+      themeButton();
+    }
+  };
+  setInterval(syncTheme, 30000);
+  window.addEventListener("focus", syncTheme);
+  document.addEventListener("visibilitychange", syncTheme);
+}
 $("#theme").onclick = () => {
+  document.documentElement.dataset.themeMode = "manual";
   const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = theme;
   try {

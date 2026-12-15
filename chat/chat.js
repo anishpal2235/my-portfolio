@@ -1,5 +1,5 @@
 import records from "./records.js";
-import { portfolioAnswer } from "./answer.js";
+import { portfolioAnswer } from "./answer.js?v=visits";
 
 const launcher = document.querySelector("#ask");
 const panel = document.querySelector("#assistant");
@@ -62,7 +62,9 @@ function showAnswer(container, result, local) {
     element(
       "small",
       "",
-      local ? "Portfolio search · Gemini unavailable" : "Gemini · Portfolio assistant",
+      local
+        ? "Portfolio search · " + (result.reason || "Gemini unavailable")
+        : "Gemini · Portfolio assistant",
     ),
     element("p", "answer", result.answer),
   );

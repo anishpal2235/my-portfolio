@@ -9,6 +9,7 @@ import worker from "./worker.mjs";
 const db = new DatabaseSync(":memory:");
 const seed = readFileSync(new URL("./seed.sql", import.meta.url), "utf8");
 db.exec(seed);
+db.exec(readFileSync(new URL("./usage.sql", import.meta.url), "utf8"));
 test("D1 seed is idempotent and matches public browser records", () => {
   db.exec(seed);
   const rows = db.prepare("SELECT * FROM portfolio ORDER BY id").all();
@@ -57,6 +58,7 @@ function ask(question, origin = allowed) {
     body,
     headers: {
       origin,
+      "CF-Connecting-IP": "192.0.2.1",
       "Content-Type": "application/json",
       "Content-Length": String(Buffer.byteLength(body)),
     },
@@ -64,14 +66,62 @@ function ask(question, origin = allowed) {
 }
 const limit = { limit: async () => ({ success: true }) };
 const env = {
+  VISIT_SECRET: "unit-test-secret",
+  HIT_LIMIT: limit,
   GEMINI_API_KEY: "test-only",
   GEMINI_MODEL: "test",
   VISITOR_LIMIT: limit,
   SITE_LIMIT: limit,
   DB: {
-    prepare: (sql) => ({ all: async () => ({ results: db.prepare(sql).all() }) }),
+    prepare(sql) {
+      const stmt = db.prepare(sql);
+      return {
+        all: async () => ({ results: stmt.all() }),
+        first: async () => stmt.get(),
+        run: async () => stmt.run(),
+        bind: (...args) => ({ first: async () => stmt.get(...args) }),
+      };
+    },
   },
 };
+test("concurrent questions share ten reservations across both sites, expiry restores access", async (t) => {
+  const call = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ candidates: [{ content: { parts: [{ text: '{"answer":"Hi","sources":[]}' }] } }] }),
+  );
+  function visit(n, ip = "192.0.2.2") {
+    const origin = n % 2 ? allowed : "https://homepages.iitb.ac.in";
+    const req = ask("hello", origin);
+    req.headers.set("CF-Connecting-IP", ip);
+    if (origin !== allowed) req.headers.set("Referer", origin + "/~25m1087/terminal.html");
+    return worker.fetch(req, env);
+  }
+  const replies = await Promise.all(Array.from({ length: 14 }, (_, n) => visit(n)));
+  assert.equal(call.mock.callCount(), 10);
+  assert.equal(replies.filter((r) => r.status === 429).length, 4);
+  assert.equal((await (await visit(1)).json()).error, "visit_limit");
+  assert.equal((await (await visit(1, "192.0.2.3")).json()).remaining, 9);
+  assert.equal(
+    db.prepare("SELECT count(*) AS n FROM chat_visits WHERE visitor LIKE '192.%'").get().n,
+    0,
+  );
+  db.exec("UPDATE chat_visits SET expires=0");
+  assert.equal((await (await visit(0)).json()).remaining, 9);
+  await worker.scheduled({}, env);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM chat_visits").get().n, 1);
+});
+test("page loads increment independently of Gemini and ignore excess reloads", async () => {
+  const req = () =>
+    new Request("https://example.test/hits", {
+      method: "POST",
+      headers: { origin: allowed, "CF-Connecting-IP": "192.0.2.5" },
+    });
+  for (const total of [1, 2]) assert.equal((await (await worker.fetch(req(), env)).json()).total, total);
+  const throttled = { ...env, HIT_LIMIT: { limit: async () => ({ success: false }) } };
+  assert.equal((await (await worker.fetch(req(), throttled)).json()).total, 2);
+  const bad = req();
+  bad.headers.set("Origin", "https://example.org");
+  assert.equal((await worker.fetch(bad, env)).status, 403);
+});
 test("rejects unsupported origins, oversized requests and exhausted limits before querying", async () => {
   assert.equal((await worker.fetch(ask("hi", "https://example.org"), env)).status, 403);
   assert.equal((await worker.fetch(ask("x".repeat(501)), env)).status, 400);

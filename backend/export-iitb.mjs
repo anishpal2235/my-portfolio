@@ -22,6 +22,8 @@ const files = [
   "land.js",
   "globe.js",
   "signal.js",
+  "service.js",
+  "activity.js",
   "favicon.png",
   "mark.svg",
   "Anish-Kumar-Pal-Resume.pdf",

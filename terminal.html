@@ -14,9 +14,10 @@
     <link rel="canonical" href="https://anishresearch.tech/terminal.html" />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="terminal.css" />
+    <link rel="stylesheet" href="terminal.css?v=visits" />
+    <script type="module" src="activity.js"></script>
     <script defer src="portrait.js?v=2"></script>
-    <script type="module" src="terminal.js"></script>
+    <script type="module" src="terminal.js?v=visits"></script>
   </head>
   <body>
     <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -136,6 +137,7 @@
       <span class="status">● <span id="network">online</span></span>
       <span class="keys">Tab complete &nbsp; ↑↓ history &nbsp; Ctrl+L clear</span>
       <button data-cmd="help">help</button>
+      <span data-hits hidden title="Page loads across both sites since tracking began"></span>
       <span class="elapsed">uptime <b id="uptime">00:00:00</b></span>
       <time id="clock"></time>
     </footer>

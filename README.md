@@ -6,7 +6,11 @@
 
 The chat panel sends the current and previous question to the Worker. It reads public records from D1, selects relevant material and asks Gemini for an answer with source IDs. The page renders plain text and adds links only from the local record list. The application does not store chat history in D1 or browser storage. Google processes the submitted text under the project's Gemini API terms. Visitors should avoid confidential information. Reset clears the conversation on the page.
 
-The browser uses local search on preview hosts or if the service is unavailable. Production limits requests per visitor and across the site using Workers rate limiting. These limits apply per Cloudflare location. Check the Gemini project's quotas separately.
+The browser uses local search on preview hosts, at the question limit, or if the service is unavailable. The two sites and both chat interfaces share a maximum of 10 Gemini attempts per public IP per visit. A visit expires 30 minutes after the last reserved attempt. Denied questions do not extend the window. A shared network can use one allowance. D1 stores a keyed hash, count and expiry for each visit. A scheduled Worker removes expired entries every 30 minutes. Existing burst limits still apply per Cloudflare location. Check the Gemini project's quotas separately.
+
+### Usage and page views
+
+For a new Worker, apply `backend/usage.sql` to the same D1 database and set `VISIT_SECRET` to a separate random secret using Wrangler before deploying. Never include credentials in the static export. Reapplying the schema preserves the total. The footer shows combined page loads on the main and terminal pages across both domains, including refreshes. The counter starts at installation and skips excess refreshes above the configured hit limit. It counts page views, including test loads, rather than unique visitors. Local previews make no requests. The cursor effect uses mouse input and respects reduced motion.
 
 ### Update the knowledge base
 
